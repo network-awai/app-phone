@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-phone
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appphonequeue.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-phone")
+  (:iri-base "https://itonami.cloud/ns/app-phone-queue#")
+
+  (class :app-phone-queue/PhoneQueueArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:app-phone-queue/DomainGovernedArtifact])
+    (:primary-key :app-phone-queue/entityId)
+    (:required [:app-phone-queue/entityId :app-phone-queue/artifactId :app-phone-queue/artifactFormat :app-phone-queue/buildTimestamp :app-phone-queue/isPublished :app-phone-queue/queueDepth])
+    (:invariant "Every PhoneQueueSForm must have a non-empty artifactId and a buildTimestamp strictly before the current time.")
+    (:meaning "S-form representation of the phone call queue data structure"))
+
+  (class :app-phone-queue/AiueosPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:app-phone-queue/DomainGovernedArtifact])
+    (:primary-key :app-phone-queue/entityId)
+    (:required [:app-phone-queue/entityId :app-phone-queue/publicationId :app-phone-queue/publicationChannel :app-phone-queue/provenanceHash :app-phone-queue/publishedAt :app-phone-queue/isVerified])
+    (:invariant "A publication is only valid when isVerified is true and the provenanceHash matches the source artifact checksum.")
+    (:meaning "S-form capturing publication provenance for AIUEOS artifacts"))
+
+  (class :app-phone-queue/KotobaRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:app-phone-queue/DomainGovernedArtifact])
+    (:primary-key :app-phone-queue/entityId)
+    (:required [:app-phone-queue/entityId :app-phone-queue/entryId :app-phone-queue/sFormName :app-phone-queue/typeSignature :app-phone-queue/registryVersion :app-phone-queue/isActive])
+    (:invariant "Each registry entry must have a unique sFormName within the registry and isActive must be true for the entry to be resolvable.")
+    (:meaning "S-form for Kotoba S-form registry entries mapping TypeScript types"))
+
+  (class :app-phone-queue/QueueParityTest
+    (:extends [:kotoba/Resource])
+    (:implements [:app-phone-queue/DomainGovernedArtifact])
+    (:primary-key :app-phone-queue/entityId)
+    (:required [:app-phone-queue/entityId :app-phone-queue/testId :app-phone-queue/testSuitePath :app-phone-queue/lastRunTimestamp :app-phone-queue/passRate :app-phone-queue/isParityConfirmed])
+    (:invariant "A parity test is confirmed only when isParityConfirmed is true and passRate equals 1.0.")
+    (:meaning "S-form validating cross-language parity between TypeScript and Clojure implementations"))
+
+  (class :app-phone-queue/MigrationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:app-phone-queue/DomainGovernedArtifact])
+    (:primary-key :app-phone-queue/entityId)
+    (:required [:app-phone-queue/entityId :app-phone-queue/migrationId :app-phone-queue/sourceFormat :app-phone-queue/targetFormat :app-phone-queue/migratedAt :app-phone-queue/isReversible])
+    (:invariant "A migration record must specify both sourceFormat and targetFormat, and migratedAt must be set before the record can be considered complete.")
+    (:meaning "S-form tracking format migration between legacy and current phone queue representations"))
+
+  (class :app-phone-queue/DappDocumentation
+    (:extends [:kotoba/Resource])
+    (:implements [:app-phone-queue/DomainGovernedArtifact])
+    (:primary-key :app-phone-queue/entityId)
+    (:required [:app-phone-queue/entityId :app-phone-queue/docId :app-phone-queue/docPath :app-phone-queue/lastUpdated :app-phone-queue/wordCount :app-phone-queue/isApproved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Documentation artifact describing the phone queue decentralized application interface and usage."))
+
+  (relation :app-phone-queue/hasAiueosPublication
+    (:from :app-phone-queue/PhoneQueueArtifact)
+    (:to :app-phone-queue/AiueosPublication)
+    (:foreign-key :app-phone-queue/entityId))
+
+  (relation :app-phone-queue/registeredInKotoba
+    (:from :app-phone-queue/PhoneQueueArtifact)
+    (:to :app-phone-queue/KotobaRegistryEntry)
+    (:foreign-key :app-phone-queue/entityId))
+
+  (relation :app-phone-queue/validatedByParityTest
+    (:from :app-phone-queue/KotobaRegistryEntry)
+    (:to :app-phone-queue/QueueParityTest)
+    (:foreign-key :app-phone-queue/entityId))
+
+  (relation :app-phone-queue/migratedFrom
+    (:from :app-phone-queue/PhoneQueueArtifact)
+    (:to :app-phone-queue/MigrationRecord)
+    (:foreign-key :app-phone-queue/entityId))
+
+  (relation :app-phone-queue/documentedBy
+    (:from :app-phone-queue/PhoneQueueArtifact)
+    (:to :app-phone-queue/DappDocumentation)
+    (:foreign-key :app-phone-queue/entityId))
+
+  (action :app-phone-queue/publish-queue-artifact
+    (:target :app-phone-queue/AiueosPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new publication record for a phone queue artifact and marks it as published."))
+
+  (action :app-phone-queue/register-kotoba-entry
+    (:target :app-phone-queue/KotobaRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new S-form type definition in the Kotoba registry."))
+
+  (action :app-phone-queue/run-queue-parity-test
+    (:target :app-phone-queue/QueueParityTest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the Clojure parity test suite and updates the pass rate and confirmation status."))
+
+  (action :app-phone-queue/initiate-migration
+    (:target :app-phone-queue/MigrationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a migration record to transition a phone queue artifact from a legacy format."))
+
+  (action :app-phone-queue/approve-dapp-documentation
+    (:target :app-phone-queue/DappDocumentation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a documentation artifact as reviewed and approved for publication."))
+
+)
