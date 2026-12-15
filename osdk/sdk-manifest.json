@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-phone-v1",
+  "ontologyApiName": "networkAwaiAppPhone",
+  "ontologySha256": "a993e6b5c432232bc154c4990769c6d0858234f67132c2ccdfa46329a1e0e973",
+  "ontologyMetadataSha256": "125074bb7007d17a91e91a6f1c5a58e5bc6c2205fc20d920802b156ad0270fa4",
+  "sdkTreeSha256": "b4eddd1f105db5e12cb50ba52538c837b68913f71a0d2909889e2fe234be52ef",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c5aee361a898ba408b2caefaae0194af8cc89160119da58c6fcb4bdd1d287682"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d3455214581f6417c42fd73791039fbfc2ebf5d476b14c8c36a5081184365ab8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "aded8e6a1f81831de90165d6886352e63f451a71255a884ea6851ad23b69c334"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDappDocumentation.ts",
+      "sha256": "b6922206f419969f852a65d7a30ff73ae0edac1d22a9d71f0aa554544790ae50"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateMigration.ts",
+      "sha256": "28846495bda6bfe2142be97a569ffecc6059a635a96e6b04fe154cf3b52b9329"
+    },
+    {
+      "path": "sdk/ontology/actions/publishQueueArtifact.ts",
+      "sha256": "a9295f5cef02f9285f900d1e5a22f1a127da7213a453b52bb242aa68751ce290"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKotobaEntry.ts",
+      "sha256": "6d25afd6d8f1bc1d3d5bb4f103c93bba4d6230e80154cad2541b015e13463d38"
+    },
+    {
+      "path": "sdk/ontology/actions/runQueueParityTest.ts",
+      "sha256": "b069085b428e1aab13d60f13d6f7699675f707c5daa94920f5f18ab26fd32515"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1e303815d71527752dfb67d40c5d126775649f8020200e6c64bfadf099ce3c10"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1d49f323bcb2e9e935399c4d5b803665db8853c297aff3d6a9859524216c5962"
+    },
+    {
+      "path": "sdk/ontology/objects/AiueosPublication.ts",
+      "sha256": "d27b63d208f53510b9a8b09e31c8c333a12402b2c8c9ea4c407c4f7e59608a78"
+    },
+    {
+      "path": "sdk/ontology/objects/DappDocumentation.ts",
+      "sha256": "cc2a7ad1b38e505a06e3e869512b4a180d43b070a52952200d5110416f0a5d2f"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaRegistryEntry.ts",
+      "sha256": "e7ec6cddf7cb860405bf601637e26923119970cb49d9d5036546bf7f090c5f1d"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationRecord.ts",
+      "sha256": "46f96a65b08385a843021c368b959834daa4bdbb33254924b8d3de89972b7595"
+    },
+    {
+      "path": "sdk/ontology/objects/PhoneQueueArtifact.ts",
+      "sha256": "f75e88300d0c3cb6ea8f8ebec096406e25f1dda18a1b5ec06dab8b9a2f864e76"
+    },
+    {
+      "path": "sdk/ontology/objects/QueueParityTest.ts",
+      "sha256": "a516c845fb1bfb25fc509f1eb3a95306a845fa31a3f93c28a1ddb61d8b341750"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
