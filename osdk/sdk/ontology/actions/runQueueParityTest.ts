@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runQueueParityTest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    allPassed: {
+      displayName: 'AllPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +41,12 @@ export namespace runQueueParityTest {
       nullable: false;
       type: 'string';
     };
+    executedAt: {
+      displayName: 'ExecutedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,32 +59,38 @@ export namespace runQueueParityTest {
       nullable: false;
       type: 'string';
     };
-    isParityConfirmed: {
-      displayName: 'IsParityConfirmed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastRunTimestamp: {
-      displayName: 'LastRunTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    passRate: {
-      displayName: 'PassRate';
+    parityScore: {
+      displayName: 'ParityScore';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    testId: {
-      displayName: 'TestId';
+    passCount: {
+      displayName: 'PassCount';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    testSuitePath: {
-      displayName: 'TestSuitePath';
+    testCount: {
+      displayName: 'TestCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    testSuiteName: {
+      displayName: 'TestSuiteName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +110,36 @@ export namespace runQueueParityTest {
   };
 
   /**
-   * Executes the Clojure parity test suite and updates the pass rate and confirmation status.
+   * Executes a queue parity test suite comparing legacy CLJK behavior against the OSDK implementation.
    */
   export interface Params {
+    readonly allPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isParityConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastRunTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parityScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly passRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly passCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly testId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly testSuitePath: ActionParam.PrimitiveType<'string'>;
+    readonly testCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly testSuiteName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace runQueueParityTest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes the Clojure parity test suite and updates the pass rate and confirmation status.
+     * Executes a queue parity test suite comparing legacy CLJK behavior against the OSDK implementation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runQueueParityTest.Params,
@@ -132,29 +164,33 @@ export namespace runQueueParityTest {
 }
 
 /**
- * Executes the Clojure parity test suite and updates the pass rate and confirmation status.
+ * Executes a queue parity test suite comparing legacy CLJK behavior against the OSDK implementation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [allPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isParityConfirmed]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastRunTimestamp
- * @param {ActionParam.PrimitiveType<"double">} [passRate]
- * @param {ActionParam.PrimitiveType<"string">} testId
- * @param {ActionParam.PrimitiveType<"string">} testSuitePath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [parityScore]
+ * @param {ActionParam.PrimitiveType<"integer">} passCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} testCount
+ * @param {ActionParam.PrimitiveType<"string">} testSuiteName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runQueueParityTest extends ActionDefinition<runQueueParityTest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runQueueParityTest';
-    description: 'Executes the Clojure parity test suite and updates the pass rate and confirmation status.';
+    description: 'Executes a queue parity test suite comparing legacy CLJK behavior against the OSDK implementation.';
     displayName: 'Run Queue Parity Test';
     modifiedEntities: {
       QueueParityTest: {

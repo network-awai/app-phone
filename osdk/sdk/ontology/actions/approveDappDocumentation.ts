@@ -11,20 +11,38 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveDappDocumentation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvalStatus: {
+      displayName: 'ApprovalStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    approvedAt: {
+      displayName: 'ApprovedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    docId: {
-      displayName: 'DocId';
+    documentPath: {
+      displayName: 'DocumentPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    docPath: {
-      displayName: 'DocPath';
+    documentTitle: {
+      displayName: 'DocumentTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +71,17 @@ export namespace approveDappDocumentation {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,23 +95,23 @@ export namespace approveDappDocumentation {
       nullable: false;
       type: 'string';
     };
-    wordCount: {
-      displayName: 'WordCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Marks a documentation artifact as reviewed and approved for publication.
+   * Approves a dapp documentation artifact for publication, transitioning its status from review to approved.
    */
   export interface Params {
+    readonly approvalStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly approvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly docId: ActionParam.PrimitiveType<'string'>;
+    readonly documentPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly docPath: ActionParam.PrimitiveType<'string'>;
+    readonly documentTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,21 +121,19 @@ export namespace approveDappDocumentation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastUpdated: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wordCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a documentation artifact as reviewed and approved for publication.
+     * Approves a dapp documentation artifact for publication, transitioning its status from review to approved.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveDappDocumentation.Params,
@@ -132,30 +148,32 @@ export namespace approveDappDocumentation {
 }
 
 /**
- * Marks a documentation artifact as reviewed and approved for publication.
+ * Approves a dapp documentation artifact for publication, transitioning its status from review to approved.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} approvalStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [approvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} docId
- * @param {ActionParam.PrimitiveType<"string">} docPath
+ * @param {ActionParam.PrimitiveType<"string">} documentPath
+ * @param {ActionParam.PrimitiveType<"string">} documentTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastUpdated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [wordCount]
  */
 export interface approveDappDocumentation extends ActionDefinition<approveDappDocumentation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveDappDocumentation';
-    description: 'Marks a documentation artifact as reviewed and approved for publication.';
-    displayName: 'Approve DApp Documentation';
+    description: 'Approves a dapp documentation artifact for publication, transitioning its status from review to approved.';
+    displayName: 'Approve Dapp Documentation';
     modifiedEntities: {
       DappDocumentation: {
         created: true;

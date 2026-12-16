@@ -17,24 +17,32 @@ import type {
 
 export namespace AiueosPublication {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'provenanceHash'
-    | 'publicationChannel'
+    | 'ontologyVerificationState'
+    | 'provenanceUri'
+    | 'publicationDigest'
     | 'publicationId'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceArtifact: $SingleLinkAccessor<PhoneQueueArtifact>;
+    readonly artifact: $SingleLinkAccessor<PhoneQueueArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +76,21 @@ export namespace AiueosPublication {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceHash'
+     *   display name: 'ProvenanceUri'
      */
-    readonly provenanceHash: $PropType['string'] | undefined;
+    readonly provenanceUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationChannel'
+     *   display name: 'PublicationDigest'
      */
-    readonly publicationChannel: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +103,12 @@ export namespace AiueosPublication {
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface AiueosPublication extends $ObjectTypeDefinition {
     strictProps: AiueosPublication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AiueosPublication';
-    description: 'Tracks a publication event for an AIUEOS artifact including provenance and distribution metadata.';
+    description: 'A publication record for an AIUEOS artifact, tracking provenance and publication metadata.';
     displayName: 'AIUEOS Publication';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface AiueosPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceArtifact: $ObjectMetadata.Link<PhoneQueueArtifact, false>;
+      artifact: $ObjectMetadata.Link<PhoneQueueArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +211,21 @@ export interface AiueosPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceHash'
+       *   display name: 'ProvenanceUri'
        */
-      provenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationChannel'
+       *   display name: 'PublicationDigest'
        */
-      publicationChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +238,12 @@ export interface AiueosPublication extends $ObjectTypeDefinition {
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -13,8 +13,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AiueosPublication,
   DappDocumentation,
+  RepositoryAnchor,
   KotobaRegistryEntry,
   MigrationRecord,
+  SekaiShushuDomain,
   PhoneQueueArtifact,
   QueueParityTest,
 } from './ontology/objects.js';

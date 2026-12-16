@@ -2,8 +2,8 @@
   "actionTypes": {
     "approve-dapp-documentation": {
       "apiName": "approve-dapp-documentation",
-      "description": "Marks a documentation artifact as reviewed and approved for publication.",
-      "displayName": "Approve DApp Documentation",
+      "description": "Approves a dapp documentation artifact for publication, transitioning its status from review to approved.",
+      "displayName": "Approve Dapp Documentation",
       "operations": [
         {
           "objectTypeApiName": "DappDocumentation",
@@ -11,6 +11,33 @@
         }
       ],
       "parameters": {
+        "approvalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovalStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,21 +47,21 @@
           "required": true,
           "typeClasses": []
         },
-        "docId": {
+        "documentPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DocId",
+          "displayName": "DocumentPath",
           "required": true,
           "typeClasses": []
         },
-        "docPath": {
+        "documentTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DocPath",
+          "displayName": "DocumentTitle",
           "required": true,
           "typeClasses": []
         },
@@ -118,22 +145,22 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastUpdated",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -153,15 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WordCount",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.approve-dapp-documentation",
@@ -169,7 +187,7 @@
     },
     "initiate-migration": {
       "apiName": "initiate-migration",
-      "description": "Creates a migration record to transition a phone queue artifact from a legacy format.",
+      "description": "Initiates a migration record to transition legacy EDN/CLJK artifacts to the OSDK ontology format.",
       "displayName": "Initiate Migration",
       "operations": [
         {
@@ -178,6 +196,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,24 +303,6 @@
             }
           }
         },
-        "isReversible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReversible",
-          "required": false,
-          "typeClasses": []
-        },
-        "migratedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MigratedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "migrationId": {
           "dataType": {
             "type": "string"
@@ -294,6 +312,33 @@
           "required": true,
           "typeClasses": []
         },
+        "migrationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MigrationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sourceFormat": {
           "dataType": {
             "type": "string"
@@ -301,6 +346,15 @@
           "description": "",
           "displayName": "SourceFormat",
           "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
           "typeClasses": []
         },
         "targetFormat": {
@@ -336,15 +390,42 @@
     },
     "publish-queue-artifact": {
       "apiName": "publish-queue-artifact",
-      "description": "Creates a new publication record for a phone queue artifact and marks it as published.",
+      "description": "Publishes a compiled AIUEOS phone queue artifact with provenance metadata and egress posture validation.",
       "displayName": "Publish Queue Artifact",
       "operations": [
         {
-          "objectTypeApiName": "AiueosPublication",
+          "objectTypeApiName": "PhoneQueueArtifact",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "artifactFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactFormat",
+          "required": true,
+          "typeClasses": []
+        },
+        "artifactName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,39 +515,21 @@
             }
           }
         },
-        "isVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "provenanceHash": {
+        "publicationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationChannel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationChannel",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationId",
+          "displayName": "PublicationDigest",
           "required": true,
           "typeClasses": []
         },
@@ -476,6 +539,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +575,7 @@
     },
     "register-kotoba-entry": {
       "apiName": "register-kotoba-entry",
-      "description": "Registers a new S-form type definition in the Kotoba registry.",
+      "description": "Registers a new Kotoba S-form concept in the ontology registry with role and invariant constraints.",
       "displayName": "Register Kotoba Entry",
       "operations": [
         {
@@ -512,6 +584,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "className": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassName",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptName",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -536,15 +635,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryId",
           "required": true,
           "typeClasses": []
         },
@@ -610,39 +700,48 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "registryVersion": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RegistryVersion",
-          "required": false,
-          "typeClasses": []
-        },
-        "sFormName": {
+        "invariantText": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SFormName",
-          "required": true,
+          "displayName": "InvariantText",
+          "required": false,
           "typeClasses": []
         },
-        "typeSignature": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TypeSignature",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roleDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoleDescription",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +769,7 @@
     },
     "run-queue-parity-test": {
       "apiName": "run-queue-parity-test",
-      "description": "Executes the Clojure parity test suite and updates the pass rate and confirmation status.",
+      "description": "Executes a queue parity test suite comparing legacy CLJK behavior against the OSDK implementation.",
       "displayName": "Run Queue Parity Test",
       "operations": [
         {
@@ -679,6 +778,24 @@
         }
       ],
       "parameters": {
+        "allPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AllPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -704,6 +821,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "executedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExecutedAt",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -768,48 +894,57 @@
             }
           }
         },
-        "isParityConfirmed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsParityConfirmed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastRunTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastRunTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "passRate": {
+        "parityScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PassRate",
+          "displayName": "ParityScore",
           "required": false,
           "typeClasses": []
         },
-        "testId": {
+        "passCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "TestId",
+          "displayName": "PassCount",
           "required": true,
           "typeClasses": []
         },
-        "testSuitePath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TestSuitePath",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "testCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TestCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "testSuiteName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TestSuiteName",
           "required": true,
           "typeClasses": []
         },
@@ -838,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-phone under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AiueosPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,9 +1084,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceArtifact",
+          "apiName": "artifact",
           "cardinality": "ONE",
-          "displayName": "sourceArtifact",
+          "displayName": "artifact",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.PhoneQueueArtifact.has-aiueos-publication.AiueosPublication",
           "objectTypeApiName": "PhoneQueueArtifact",
@@ -970,7 +1097,7 @@
         "aliases": [],
         "apiName": "AiueosPublication",
         "datasources": [],
-        "description": "Tracks a publication event for an AIUEOS artifact including provenance and distribution metadata.",
+        "description": "A publication record for an AIUEOS artifact, tracking provenance and publication metadata.",
         "displayName": "AIUEOS Publication",
         "icon": {
           "color": "#2D72D2",
@@ -980,6 +1107,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AiueosPublication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1040,36 +1179,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.AiueosPublication.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AiueosPublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceHash": {
+          "provenanceUri": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceHash",
-            "rid": "ri.AiueosPublication.provenanceHash",
+            "displayName": "ProvenanceUri",
+            "rid": "ri.AiueosPublication.provenanceUri",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationChannel": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationChannel",
-            "rid": "ri.AiueosPublication.publicationChannel",
+            "displayName": "PublicationDigest",
+            "rid": "ri.AiueosPublication.publicationDigest",
             "status": {
               "type": "active"
             },
@@ -1094,6 +1233,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.AiueosPublication.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AiueosPublication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1134,7 +1285,7 @@
     "DappDocumentation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1143,11 +1294,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "documentedArtifact",
-          "cardinality": "ONE",
-          "displayName": "documentedArtifact",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhoneQueueArtifact.documented-by.DappDocumentation",
+          "apiName": "documentedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "documentedArtifacts",
+          "linkTypeRid": "ri.DappDocumentation.documents-artifact.PhoneQueueArtifact",
           "objectTypeApiName": "PhoneQueueArtifact",
           "status": "ACTIVE"
         }
@@ -1156,8 +1306,8 @@
         "aliases": [],
         "apiName": "DappDocumentation",
         "datasources": [],
-        "description": "Documentation artifact describing the phone queue decentralized application interface and usage.",
-        "displayName": "DApp Documentation",
+        "description": "Documentation artifact for the phone queue AIUEOS dapp, including usage guides and API references.",
+        "displayName": "Dapp Documentation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1166,6 +1316,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApprovalStatus",
+            "rid": "ri.DappDocumentation.approvalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.DappDocumentation.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DappDocumentation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1178,24 +1364,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "docId": {
+          "documentPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DocId",
-            "rid": "ri.DappDocumentation.docId",
+            "displayName": "DocumentPath",
+            "rid": "ri.DappDocumentation.documentPath",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "docPath": {
+          "documentTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DocPath",
-            "rid": "ri.DappDocumentation.docPath",
+            "displayName": "DocumentTitle",
+            "rid": "ri.DappDocumentation.documentTitle",
             "status": {
               "type": "active"
             },
@@ -1250,24 +1436,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.DappDocumentation.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DappDocumentation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.DappDocumentation.lastUpdated",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DappDocumentation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1297,18 +1483,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wordCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WordCount",
-            "rid": "ri.DappDocumentation.wordCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DappDocumentation",
@@ -1320,7 +1494,7 @@
     "KotobaRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1329,20 +1503,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "registeredArtifact",
+          "apiName": "artifact",
           "cardinality": "ONE",
-          "displayName": "registeredArtifact",
+          "displayName": "artifact",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhoneQueueArtifact.registered-in-kotoba.KotobaRegistryEntry",
+          "linkTypeRid": "ri.PhoneQueueArtifact.references-kotoba-entry.KotobaRegistryEntry",
           "objectTypeApiName": "PhoneQueueArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parityTests",
-          "cardinality": "MANY",
-          "displayName": "parityTests",
-          "linkTypeRid": "ri.KotobaRegistryEntry.validated-by-parity-test.QueueParityTest",
-          "objectTypeApiName": "QueueParityTest",
           "status": "ACTIVE"
         }
       ],
@@ -1350,7 +1516,7 @@
         "aliases": [],
         "apiName": "KotobaRegistryEntry",
         "datasources": [],
-        "description": "A single entry in the Kotoba S-form registry mapping TypeScript types to ontology object definitions.",
+        "description": "A Kotoba S-form registry entry mapping a domain concept to its ontology representation.",
         "displayName": "Kotoba Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1360,6 +1526,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRegistryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "className": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassName",
+            "rid": "ri.KotobaRegistryEntry.className",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptName",
+            "rid": "ri.KotobaRegistryEntry.conceptName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1396,18 +1598,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.KotobaRegistryEntry.entryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1432,48 +1622,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.KotobaRegistryEntry.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "registryVersion": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RegistryVersion",
-            "rid": "ri.KotobaRegistryEntry.registryVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sFormName": {
+          "invariantText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SFormName",
-            "rid": "ri.KotobaRegistryEntry.sFormName",
+            "displayName": "InvariantText",
+            "rid": "ri.KotobaRegistryEntry.invariantText",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "typeSignature": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TypeSignature",
-            "rid": "ri.KotobaRegistryEntry.typeSignature",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRegistryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.KotobaRegistryEntry.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRegistryEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roleDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoleDescription",
+            "rid": "ri.KotobaRegistryEntry.roleDescription",
             "status": {
               "type": "active"
             },
@@ -1514,7 +1716,7 @@
     "MigrationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1523,11 +1725,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "migrationTarget",
-          "cardinality": "ONE",
-          "displayName": "migrationTarget",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhoneQueueArtifact.migrated-from.MigrationRecord",
+          "apiName": "sourceArtifacts",
+          "cardinality": "MANY",
+          "displayName": "sourceArtifacts",
+          "linkTypeRid": "ri.MigrationRecord.migrated-from-artifact.PhoneQueueArtifact",
           "objectTypeApiName": "PhoneQueueArtifact",
           "status": "ACTIVE"
         }
@@ -1536,7 +1737,7 @@
         "aliases": [],
         "apiName": "MigrationRecord",
         "datasources": [],
-        "description": "Tracks a migration step from legacy phone queue format to the current AIUEOS pipeline.",
+        "description": "A record tracking a migration step from legacy EDN/CLJK artifacts to the OSDK ontology.",
         "displayName": "Migration Record",
         "icon": {
           "color": "#2D72D2",
@@ -1546,6 +1747,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MigrationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.MigrationRecord.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1606,30 +1831,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReversible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsReversible",
-            "rid": "ri.MigrationRecord.isReversible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "migratedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "MigratedAt",
-            "rid": "ri.MigrationRecord.migratedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "migrationId": {
             "dataType": {
               "type": "string"
@@ -1642,12 +1843,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "migrationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MigrationStatus",
+            "rid": "ri.MigrationRecord.migrationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MigrationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MigrationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sourceFormat": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SourceFormat",
             "rid": "ri.MigrationRecord.sourceFormat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.MigrationRecord.startedAt",
             "status": {
               "type": "active"
             },
@@ -1700,7 +1949,7 @@
     "PhoneQueueArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1717,27 +1966,56 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "registryEntries",
+          "apiName": "kotobaEntries",
           "cardinality": "MANY",
-          "displayName": "registryEntries",
-          "linkTypeRid": "ri.PhoneQueueArtifact.registered-in-kotoba.KotobaRegistryEntry",
+          "displayName": "kotobaEntries",
+          "linkTypeRid": "ri.PhoneQueueArtifact.references-kotoba-entry.KotobaRegistryEntry",
           "objectTypeApiName": "KotobaRegistryEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "migrationRecords",
-          "cardinality": "MANY",
-          "displayName": "migrationRecords",
-          "linkTypeRid": "ri.PhoneQueueArtifact.migrated-from.MigrationRecord",
+          "apiName": "migration",
+          "cardinality": "ONE",
+          "displayName": "migration",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MigrationRecord.migrated-from-artifact.PhoneQueueArtifact",
           "objectTypeApiName": "MigrationRecord",
           "status": "ACTIVE"
         },
         {
           "apiName": "documentation",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "documentation",
-          "linkTypeRid": "ri.PhoneQueueArtifact.documented-by.DappDocumentation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DappDocumentation.documents-artifact.PhoneQueueArtifact",
           "objectTypeApiName": "DappDocumentation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "test",
+          "cardinality": "ONE",
+          "displayName": "test",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.QueueParityTest.validates-artifact.PhoneQueueArtifact",
+          "objectTypeApiName": "QueueParityTest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-phone-queue-aiueos-to-repository-anchor.PhoneQueueArtifact",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-phone-queue-aiueos-to-canonical-parent.PhoneQueueArtifact",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1745,7 +2023,7 @@
         "aliases": [],
         "apiName": "PhoneQueueArtifact",
         "datasources": [],
-        "description": "Represents a compiled or source phone queue artifact managed within the aiueos pipeline.",
+        "description": "A compiled AIUEOS phone queue artifact (WASM or EDN) published to the ontology with provenance and publication metadata.",
         "displayName": "Phone Queue Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1767,24 +2045,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "artifactId": {
+          "artifactName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.PhoneQueueArtifact.artifactId",
+            "displayName": "ArtifactName",
+            "rid": "ri.PhoneQueueArtifact.artifactName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BuildTimestamp",
-            "rid": "ri.PhoneQueueArtifact.buildTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PhoneQueueArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1851,24 +2129,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.PhoneQueueArtifact.isPublished",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PhoneQueueArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "queueDepth": {
+          "publicationDigest": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "QueueDepth",
-            "rid": "ri.PhoneQueueArtifact.queueDepth",
+            "displayName": "PublicationDigest",
+            "rid": "ri.PhoneQueueArtifact.publicationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.PhoneQueueArtifact.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PhoneQueueArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1909,7 +2211,7 @@
     "QueueParityTest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1918,12 +2220,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedEntry",
-          "cardinality": "ONE",
-          "displayName": "validatedEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaRegistryEntry.validated-by-parity-test.QueueParityTest",
-          "objectTypeApiName": "KotobaRegistryEntry",
+          "apiName": "validatedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "validatedArtifacts",
+          "linkTypeRid": "ri.QueueParityTest.validates-artifact.PhoneQueueArtifact",
+          "objectTypeApiName": "PhoneQueueArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2232,7 @@
         "aliases": [],
         "apiName": "QueueParityTest",
         "datasources": [],
-        "description": "Represents a Clojure test artifact that validates parity between TypeScript and Clojure implementations of the phone queue.",
+        "description": "A test record verifying behavioral parity between the legacy CLJK phone queue and the OSDK implementation.",
         "displayName": "Queue Parity Test",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2242,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "allPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AllPassed",
+            "rid": "ri.QueueParityTest.allPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QueueParityTest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1977,6 +2302,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "executedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExecutedAt",
+            "rid": "ri.QueueParityTest.executedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2001,60 +2338,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isParityConfirmed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsParityConfirmed",
-            "rid": "ri.QueueParityTest.isParityConfirmed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QueueParityTest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastRunTimestamp",
-            "rid": "ri.QueueParityTest.lastRunTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "passRate": {
+          "parityScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PassRate",
-            "rid": "ri.QueueParityTest.passRate",
+            "displayName": "ParityScore",
+            "rid": "ri.QueueParityTest.parityScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testId": {
+          "passCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "TestId",
-            "rid": "ri.QueueParityTest.testId",
+            "displayName": "PassCount",
+            "rid": "ri.QueueParityTest.passCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testSuitePath": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TestSuitePath",
-            "rid": "ri.QueueParityTest.testSuitePath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QueueParityTest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TestCount",
+            "rid": "ri.QueueParityTest.testCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testSuiteName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TestSuiteName",
+            "rid": "ri.QueueParityTest.testSuiteName",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2440,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appPhoneQueueAiueosGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appPhoneQueueAiueosGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-phone-queue-aiueos-to-repository-anchor.PhoneQueueArtifact",
+          "objectTypeApiName": "PhoneQueueArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appPhoneQueueAiueosDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appPhoneQueueAiueosDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-phone-queue-aiueos-to-canonical-parent.PhoneQueueArtifact",
+          "objectTypeApiName": "PhoneQueueArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppPhone",
-    "description": "Ontology for managing phone call queue artifacts, AIUEOS pipeline publications, and Kotoba S-form registry parity within the network-awai product ecosystem.",
-    "displayName": "App Phone Queue Ontology",
+    "description": "Governed ontology for the network-awai phone queue pipeline, covering AIUEOS artifact publication, Kotoba registry entries, migration records, dapp documentation, and queue parity testing.",
+    "displayName": "Phone Queue AIUEOS Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-phone-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
