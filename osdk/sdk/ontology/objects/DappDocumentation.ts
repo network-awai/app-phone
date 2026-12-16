@@ -17,24 +17,44 @@ import type {
 
 export namespace DappDocumentation {
   export type PropertyKeys =
+    | 'approvalStatus'
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'docId'
-    | 'docPath'
+    | 'documentPath'
+    | 'documentTitle'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wordCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly documentedArtifact: $SingleLinkAccessor<PhoneQueueArtifact>;
+    readonly documentedArtifacts: PhoneQueueArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovalStatus'
+     */
+    readonly approvalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +64,15 @@ export namespace DappDocumentation {
     /**
      *   property status: active
      *
-     *   display name: 'DocId'
+     *   display name: 'DocumentPath'
      */
-    readonly docId: $PropType['string'] | undefined;
+    readonly documentPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocPath'
+     *   display name: 'DocumentTitle'
      */
-    readonly docPath: $PropType['string'] | undefined;
+    readonly documentTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +100,15 @@ export namespace DappDocumentation {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace DappDocumentation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WordCount'
-     */
-    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +151,8 @@ export interface DappDocumentation extends $ObjectTypeDefinition {
     strictProps: DappDocumentation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DappDocumentation';
-    description: 'Documentation artifact describing the phone queue decentralized application interface and usage.';
-    displayName: 'DApp Documentation';
+    description: 'Documentation artifact for the phone queue AIUEOS dapp, including usage guides and API references.';
+    displayName: 'Dapp Documentation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,36 @@ export interface DappDocumentation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentedArtifact: $ObjectMetadata.Link<PhoneQueueArtifact, false>;
+      documentedArtifacts: $ObjectMetadata.Link<PhoneQueueArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovalStatus'
+       */
+      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +199,15 @@ export interface DappDocumentation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocId'
+       *   display name: 'DocumentPath'
        */
-      docId: $PropertyDef<'string', 'nullable', 'single'>;
+      documentPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocPath'
+       *   display name: 'DocumentTitle'
        */
-      docPath: $PropertyDef<'string', 'nullable', 'single'>;
+      documentTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +235,15 @@ export interface DappDocumentation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface DappDocumentation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WordCount'
-       */
-      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.DappDocumentation';
     status: 'ACTIVE';

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-phone under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,23 @@ export const objPhoneQueueArtifact = defineObject({
   apiName: "PhoneQueueArtifact",
   displayName: "Phone Queue Artifact",
   pluralDisplayName: "Phone Queue Artifacts",
-  description: "Represents a compiled or source phone queue artifact managed within the aiueos pipeline.",
+  description: "A compiled AIUEOS phone queue artifact (WASM or EDN) published to the ontology with provenance and publication metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactId: str(),
+    artifactName: str(),
     artifactFormat: str(),
-    buildTimestamp: ts(),
-    isPublished: bool(),
-    queueDepth: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publicationDigest: str(),
+    publishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +154,23 @@ export const objAiueosPublication = defineObject({
   apiName: "AiueosPublication",
   displayName: "AIUEOS Publication",
   pluralDisplayName: "AIUEOS Publications",
-  description: "Tracks a publication event for an AIUEOS artifact including provenance and distribution metadata.",
+  description: "A publication record for an AIUEOS artifact, tracking provenance and publication metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     publicationId: str(),
-    publicationChannel: str(),
-    provenanceHash: str(),
+    provenanceUri: str(),
+    publicationDigest: str(),
     publishedAt: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,45 +180,24 @@ export const objKotobaRegistryEntry = defineObject({
   apiName: "KotobaRegistryEntry",
   displayName: "Kotoba Registry Entry",
   pluralDisplayName: "Kotoba Registry Entrys",
-  description: "A single entry in the Kotoba S-form registry mapping TypeScript types to ontology object definitions.",
+  description: "A Kotoba S-form registry entry mapping a domain concept to its ontology representation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    entryId: str(),
-    sFormName: str(),
-    typeSignature: str(),
-    registryVersion: int(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objQueueParityTest = defineObject({
-  apiName: "QueueParityTest",
-  displayName: "Queue Parity Test",
-  pluralDisplayName: "Queue Parity Tests",
-  description: "Represents a Clojure test artifact that validates parity between TypeScript and Clojure implementations of the phone queue.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    testId: str(),
-    testSuitePath: str(),
-    lastRunTimestamp: ts(),
-    passRate: dbl(),
-    isParityConfirmed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptName: str(),
+    className: str(),
+    roleDescription: str(),
+    invariantText: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,7 +207,7 @@ export const objMigrationRecord = defineObject({
   apiName: "MigrationRecord",
   displayName: "Migration Record",
   pluralDisplayName: "Migration Records",
-  description: "Tracks a migration step from legacy phone queue format to the current AIUEOS pipeline.",
+  description: "A record tracking a migration step from legacy EDN/CLJK artifacts to the OSDK ontology.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -189,12 +216,16 @@ export const objMigrationRecord = defineObject({
     migrationId: str(),
     sourceFormat: str(),
     targetFormat: str(),
-    migratedAt: ts(),
-    isReversible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    migrationStatus: str(),
+    startedAt: ts(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,23 +233,53 @@ export const objMigrationRecord = defineObject({
 
 export const objDappDocumentation = defineObject({
   apiName: "DappDocumentation",
-  displayName: "DApp Documentation",
-  pluralDisplayName: "DApp Documentations",
-  description: "Documentation artifact describing the phone queue decentralized application interface and usage.",
+  displayName: "Dapp Documentation",
+  pluralDisplayName: "Dapp Documentations",
+  description: "Documentation artifact for the phone queue AIUEOS dapp, including usage guides and API references.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    docId: str(),
-    docPath: str(),
-    lastUpdated: ts(),
-    wordCount: int(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    documentTitle: str(),
+    documentPath: str(),
+    approvalStatus: str(),
+    approvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objQueueParityTest = defineObject({
+  apiName: "QueueParityTest",
+  displayName: "Queue Parity Test",
+  pluralDisplayName: "Queue Parity Tests",
+  description: "A test record verifying behavioral parity between the legacy CLJK phone queue and the OSDK implementation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    testSuiteName: str(),
+    testCount: int(),
+    passCount: int(),
+    parityScore: dbl(),
+    allPassed: bool(),
+    executedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -238,87 +299,73 @@ export const linkHasAiueosPublication = defineLink({
   toMany: {
     object: objAiueosPublication,
     metadata: {
-      apiName: "sourceArtifact",
-      displayName: "sourceArtifact",
-      pluralDisplayName: "sourceArtifact",
+      apiName: "artifact",
+      displayName: "artifact",
+      pluralDisplayName: "artifact",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegisteredInKotoba = defineLink({
-  apiName: "registeredInKotoba",
+export const linkReferencesKotobaEntry = defineLink({
+  apiName: "referencesKotobaEntry",
   one: {
     object: objPhoneQueueArtifact,
     metadata: {
-      apiName: "registryEntries",
-      displayName: "registryEntries",
-      pluralDisplayName: "registryEntries",
+      apiName: "kotobaEntries",
+      displayName: "kotobaEntries",
+      pluralDisplayName: "kotobaEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKotobaRegistryEntry,
     metadata: {
-      apiName: "registeredArtifact",
-      displayName: "registeredArtifact",
-      pluralDisplayName: "registeredArtifact",
+      apiName: "artifact",
+      displayName: "artifact",
+      pluralDisplayName: "artifact",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkValidatedByParityTest = defineLink({
-  apiName: "validatedByParityTest",
+export const linkMigratedFromArtifact = defineLink({
+  apiName: "migratedFromArtifact",
   one: {
-    object: objKotobaRegistryEntry,
-    metadata: {
-      apiName: "parityTests",
-      displayName: "parityTests",
-      pluralDisplayName: "parityTests",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objQueueParityTest,
-    metadata: {
-      apiName: "validatedEntry",
-      displayName: "validatedEntry",
-      pluralDisplayName: "validatedEntry",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMigratedFrom = defineLink({
-  apiName: "migratedFrom",
-  one: {
-    object: objPhoneQueueArtifact,
-    metadata: {
-      apiName: "migrationRecords",
-      displayName: "migrationRecords",
-      pluralDisplayName: "migrationRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objMigrationRecord,
     metadata: {
-      apiName: "migrationTarget",
-      displayName: "migrationTarget",
-      pluralDisplayName: "migrationTarget",
+      apiName: "sourceArtifacts",
+      displayName: "sourceArtifacts",
+      pluralDisplayName: "sourceArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPhoneQueueArtifact,
+    metadata: {
+      apiName: "migration",
+      displayName: "migration",
+      pluralDisplayName: "migration",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDocumentedBy = defineLink({
-  apiName: "documentedBy",
+export const linkDocumentsArtifact = defineLink({
+  apiName: "documentsArtifact",
   one: {
+    object: objDappDocumentation,
+    metadata: {
+      apiName: "documentedArtifacts",
+      displayName: "documentedArtifacts",
+      pluralDisplayName: "documentedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objPhoneQueueArtifact,
     metadata: {
       apiName: "documentation",
@@ -327,29 +374,89 @@ export const linkDocumentedBy = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objDappDocumentation,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkValidatesArtifact = defineLink({
+  apiName: "validatesArtifact",
+  one: {
+    object: objQueueParityTest,
     metadata: {
-      apiName: "documentedArtifact",
-      displayName: "documentedArtifact",
-      pluralDisplayName: "documentedArtifact",
+      apiName: "validatedArtifacts",
+      displayName: "validatedArtifacts",
+      pluralDisplayName: "validatedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPhoneQueueArtifact,
+    metadata: {
+      apiName: "test",
+      displayName: "test",
+      pluralDisplayName: "test",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appPhoneQueueAiueosToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "appPhoneQueueAiueosGovernedRecords",
+      displayName: "appPhoneQueueAiueosGovernedRecords",
+      pluralDisplayName: "appPhoneQueueAiueosGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPhoneQueueArtifact,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "appPhoneQueueAiueosToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "appPhoneQueueAiueosDomainItems",
+      displayName: "appPhoneQueueAiueosDomainItems",
+      pluralDisplayName: "appPhoneQueueAiueosDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPhoneQueueArtifact,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionPublishQueueArtifact = defineCreateObjectAction({
-  objectType: objAiueosPublication,
+  objectType: objPhoneQueueArtifact,
   apiName: "publish-queue-artifact",
   displayName: "Publish Queue Artifact",
-  description: "Creates a new publication record for a phone queue artifact and marks it as published.",
+  description: "Publishes a compiled AIUEOS phone queue artifact with provenance metadata and egress posture validation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    publicationId: reqStr(),
-    publicationChannel: reqStr(),
-    provenanceHash: reqStr(),
+    artifactName: reqStr(),
+    artifactFormat: reqStr(),
+    publicationDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,32 +469,13 @@ export const actionRegisterKotobaEntry = defineCreateObjectAction({
   objectType: objKotobaRegistryEntry,
   apiName: "register-kotoba-entry",
   displayName: "Register Kotoba Entry",
-  description: "Registers a new S-form type definition in the Kotoba registry.",
+  description: "Registers a new Kotoba S-form concept in the ontology registry with role and invariant constraints.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    entryId: reqStr(),
-    sFormName: reqStr(),
-    typeSignature: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunQueueParityTest = defineCreateObjectAction({
-  objectType: objQueueParityTest,
-  apiName: "run-queue-parity-test",
-  displayName: "Run Queue Parity Test",
-  description: "Executes the Clojure parity test suite and updates the pass rate and confirmation status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    testId: reqStr(),
-    testSuitePath: reqStr(),
-    lastRunTimestamp: reqTs(),
+    conceptName: reqStr(),
+    className: reqStr(),
+    roleDescription: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,7 +488,7 @@ export const actionInitiateMigration = defineCreateObjectAction({
   objectType: objMigrationRecord,
   apiName: "initiate-migration",
   displayName: "Initiate Migration",
-  description: "Creates a migration record to transition a phone queue artifact from a legacy format.",
+  description: "Initiates a migration record to transition legacy EDN/CLJK artifacts to the OSDK ontology format.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -418,14 +506,33 @@ export const actionInitiateMigration = defineCreateObjectAction({
 export const actionApproveDappDocumentation = defineCreateObjectAction({
   objectType: objDappDocumentation,
   apiName: "approve-dapp-documentation",
-  displayName: "Approve DApp Documentation",
-  description: "Marks a documentation artifact as reviewed and approved for publication.",
+  displayName: "Approve Dapp Documentation",
+  description: "Approves a dapp documentation artifact for publication, transitioning its status from review to approved.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    docId: reqStr(),
-    docPath: reqStr(),
-    lastUpdated: reqTs(),
+    documentTitle: reqStr(),
+    documentPath: reqStr(),
+    approvalStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunQueueParityTest = defineCreateObjectAction({
+  objectType: objQueueParityTest,
+  apiName: "run-queue-parity-test",
+  displayName: "Run Queue Parity Test",
+  description: "Executes a queue parity test suite comparing legacy CLJK behavior against the OSDK implementation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    testSuiteName: reqStr(),
+    testCount: reqInt(),
+    passCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

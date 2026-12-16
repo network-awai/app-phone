@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotobaRegistryEntry } from './KotobaRegistryEntry.js';
+import type { PhoneQueueArtifact } from './PhoneQueueArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,40 @@ import type {
 
 export namespace QueueParityTest {
   export type PropertyKeys =
+    | 'allPassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isParityConfirmed'
-    | 'lastRunTimestamp'
-    | 'passRate'
-    | 'testId'
-    | 'testSuitePath'
+    | 'ontologyVerificationState'
+    | 'parityScore'
+    | 'passCount'
+    | 'repositoryAnchorId'
+    | 'testCount'
+    | 'testSuiteName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedEntry: $SingleLinkAccessor<KotobaRegistryEntry>;
+    readonly validatedArtifacts: PhoneQueueArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AllPassed'
+     */
+    readonly allPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +72,12 @@ export namespace QueueParityTest {
     /**
      *   property status: active
      *
+     *   display name: 'ExecutedAt'
+     */
+    readonly executedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,33 +90,39 @@ export namespace QueueParityTest {
     /**
      *   property status: active
      *
-     *   display name: 'IsParityConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isParityConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunTimestamp'
+     *   display name: 'ParityScore'
      */
-    readonly lastRunTimestamp: $PropType['timestamp'] | undefined;
+    readonly parityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassRate'
+     *   display name: 'PassCount'
      */
-    readonly passRate: $PropType['double'] | undefined;
+    readonly passCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestSuitePath'
+     *   display name: 'TestCount'
      */
-    readonly testSuitePath: $PropType['string'] | undefined;
+    readonly testCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestSuiteName'
+     */
+    readonly testSuiteName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface QueueParityTest extends $ObjectTypeDefinition {
     strictProps: QueueParityTest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QueueParityTest';
-    description: 'Represents a Clojure test artifact that validates parity between TypeScript and Clojure implementations of the phone queue.';
+    description: 'A test record verifying behavioral parity between the legacy CLJK phone queue and the OSDK implementation.';
     displayName: 'Queue Parity Test';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,30 @@ export interface QueueParityTest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedEntry: $ObjectMetadata.Link<KotobaRegistryEntry, false>;
+      validatedArtifacts: $ObjectMetadata.Link<PhoneQueueArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AllPassed'
+       */
+      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +219,12 @@ export interface QueueParityTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExecutedAt'
+       */
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,33 +237,39 @@ export interface QueueParityTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsParityConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      isParityConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunTimestamp'
+       *   display name: 'ParityScore'
        */
-      lastRunTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassRate'
+       *   display name: 'PassCount'
        */
-      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      passCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestId'
+       *   display name: 'RepositoryAnchorId'
        */
-      testId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestSuitePath'
+       *   display name: 'TestCount'
        */
-      testSuitePath: $PropertyDef<'string', 'nullable', 'single'>;
+      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestSuiteName'
+       */
+      testSuiteName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

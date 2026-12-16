@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishQueueArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    artifactFormat: {
+      displayName: 'ArtifactFormat';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    artifactName: {
+      displayName: 'ArtifactName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +59,14 @@ export namespace publishQueueArtifact {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    provenanceHash: {
-      displayName: 'ProvenanceHash';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    publicationChannel: {
-      displayName: 'PublicationChannel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    publicationId: {
-      displayName: 'PublicationId';
+    publicationDigest: {
+      displayName: 'PublicationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -70,6 +76,12 @@ export namespace publishQueueArtifact {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,15 @@ export namespace publishQueueArtifact {
   };
 
   /**
-   * Creates a new publication record for a phone queue artifact and marks it as published.
+   * Publishes a compiled AIUEOS phone queue artifact with provenance metadata and egress posture validation.
    */
   export interface Params {
+    readonly artifactFormat: ActionParam.PrimitiveType<'string'>;
+
+    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +117,13 @@ export namespace publishQueueArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provenanceHash: ActionParam.PrimitiveType<'string'>;
-
-    readonly publicationChannel: ActionParam.PrimitiveType<'string'>;
-
-    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+    readonly publicationDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace publishQueueArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new publication record for a phone queue artifact and marks it as published.
+     * Publishes a compiled AIUEOS phone queue artifact with provenance metadata and egress posture validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishQueueArtifact.Params,
@@ -132,32 +148,34 @@ export namespace publishQueueArtifact {
 }
 
 /**
- * Creates a new publication record for a phone queue artifact and marks it as published.
+ * Publishes a compiled AIUEOS phone queue artifact with provenance metadata and egress posture validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} artifactFormat
+ * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} provenanceHash
- * @param {ActionParam.PrimitiveType<"string">} publicationChannel
- * @param {ActionParam.PrimitiveType<"string">} publicationId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishQueueArtifact extends ActionDefinition<publishQueueArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishQueueArtifact';
-    description: 'Creates a new publication record for a phone queue artifact and marks it as published.';
+    description: 'Publishes a compiled AIUEOS phone queue artifact with provenance metadata and egress posture validation.';
     displayName: 'Publish Queue Artifact';
     modifiedEntities: {
-      AiueosPublication: {
+      PhoneQueueArtifact: {
         created: true;
         modified: false;
       };

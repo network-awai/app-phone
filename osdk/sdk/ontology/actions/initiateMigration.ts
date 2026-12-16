@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateMigration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,22 +53,28 @@ export namespace initiateMigration {
       nullable: false;
       type: 'string';
     };
-    isReversible: {
-      displayName: 'IsReversible';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    migratedAt: {
-      displayName: 'MigratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     migrationId: {
       displayName: 'MigrationId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    migrationStatus: {
+      displayName: 'MigrationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sourceFormat: {
@@ -64,6 +82,12 @@ export namespace initiateMigration {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     targetFormat: {
       displayName: 'TargetFormat';
@@ -86,9 +110,13 @@ export namespace initiateMigration {
   };
 
   /**
-   * Creates a migration record to transition a phone queue artifact from a legacy format.
+   * Initiates a migration record to transition legacy EDN/CLJK artifacts to the OSDK ontology format.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +127,17 @@ export namespace initiateMigration {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReversible?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly migratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly migrationId: ActionParam.PrimitiveType<'string'>;
 
+    readonly migrationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly sourceFormat: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly targetFormat: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace initiateMigration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a migration record to transition a phone queue artifact from a legacy format.
+     * Initiates a migration record to transition legacy EDN/CLJK artifacts to the OSDK ontology format.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateMigration.Params,
@@ -132,21 +164,25 @@ export namespace initiateMigration {
 }
 
 /**
- * Creates a migration record to transition a phone queue artifact from a legacy format.
+ * Initiates a migration record to transition legacy EDN/CLJK artifacts to the OSDK ontology format.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReversible]
- * @param {ActionParam.PrimitiveType<"timestamp">} [migratedAt]
  * @param {ActionParam.PrimitiveType<"string">} migrationId
+ * @param {ActionParam.PrimitiveType<"string">} [migrationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceFormat
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"string">} targetFormat
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace initiateMigration {
 export interface initiateMigration extends ActionDefinition<initiateMigration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateMigration';
-    description: 'Creates a migration record to transition a phone queue artifact from a legacy format.';
+    description: 'Initiates a migration record to transition legacy EDN/CLJK artifacts to the OSDK ontology format.';
     displayName: 'Initiate Migration';
     modifiedEntities: {
       MigrationRecord: {

@@ -5,6 +5,9 @@ import type { AiueosPublication } from './AiueosPublication.js';
 import type { KotobaRegistryEntry } from './KotobaRegistryEntry.js';
 import type { MigrationRecord } from './MigrationRecord.js';
 import type { DappDocumentation } from './DappDocumentation.js';
+import type { QueueParityTest } from './QueueParityTest.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,23 +24,28 @@ import type {
 export namespace PhoneQueueArtifact {
   export type PropertyKeys =
     | 'artifactFormat'
-    | 'artifactId'
-    | 'buildTimestamp'
+    | 'artifactName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'queueDepth'
+    | 'ontologyVerificationState'
+    | 'publicationDigest'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly documentation: DappDocumentation.ObjectSet;
-    readonly migrationRecords: MigrationRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly documentation: $SingleLinkAccessor<DappDocumentation>;
+    readonly kotobaEntries: KotobaRegistryEntry.ObjectSet;
+    readonly migration: $SingleLinkAccessor<MigrationRecord>;
     readonly publications: AiueosPublication.ObjectSet;
-    readonly registryEntries: KotobaRegistryEntry.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly test: $SingleLinkAccessor<QueueParityTest>;
   }
 
   export interface Props {
@@ -50,15 +58,15 @@ export namespace PhoneQueueArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'ArtifactName'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly artifactName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuildTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +100,27 @@ export namespace PhoneQueueArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QueueDepth'
+     *   display name: 'PublicationDigest'
      */
-    readonly queueDepth: $PropType['integer'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +163,7 @@ export interface PhoneQueueArtifact extends $ObjectTypeDefinition {
     strictProps: PhoneQueueArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhoneQueueArtifact';
-    description: 'Represents a compiled or source phone queue artifact managed within the aiueos pipeline.';
+    description: 'A compiled AIUEOS phone queue artifact (WASM or EDN) published to the ontology with provenance and publication metadata.';
     displayName: 'Phone Queue Artifact';
     icon: {
       type: 'blueprint';
@@ -152,16 +172,19 @@ export interface PhoneQueueArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentation: $ObjectMetadata.Link<DappDocumentation, true>;
-      migrationRecords: $ObjectMetadata.Link<MigrationRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      documentation: $ObjectMetadata.Link<DappDocumentation, false>;
+      kotobaEntries: $ObjectMetadata.Link<KotobaRegistryEntry, true>;
+      migration: $ObjectMetadata.Link<MigrationRecord, false>;
       publications: $ObjectMetadata.Link<AiueosPublication, true>;
-      registryEntries: $ObjectMetadata.Link<KotobaRegistryEntry, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      test: $ObjectMetadata.Link<QueueParityTest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -176,15 +199,15 @@ export interface PhoneQueueArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'ArtifactName'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuildTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +241,27 @@ export interface PhoneQueueArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QueueDepth'
+       *   display name: 'PublicationDigest'
        */
-      queueDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
